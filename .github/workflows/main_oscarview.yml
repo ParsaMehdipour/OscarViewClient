@@ -1,4 +1,4 @@
-name: Build and deploy Blazor WebAssembly app to Azure Web App - oscarview
+name: Build and deploy Blazor WASM app to Azure Web App
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
       - name: Build the project
         run: dotnet build --configuration Release
 
-      - name: Publish Blazor WebAssembly
+      - name: Publish the app
         run: dotnet publish -c Release -o ${{github.workspace}}/myapp
 
       - name: List published files
@@ -39,17 +39,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build
-    environment:
-      name: 'Production'
-      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
-    permissions:
-      id-token: write # Required for JWT
 
     steps:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: blazor-wasm-app
+
+      - name: List downloaded files
+        run: ls -R .
 
       - name: Login to Azure
         uses: azure/login@v2
@@ -64,4 +62,4 @@ jobs:
         with:
           app-name: 'oscarview'
           slot-name: 'Production'
-          package: ${{github.workspace}}/myapp
+          package: ./blazor-wasm-app/myapp
