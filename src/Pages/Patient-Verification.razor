@@ -1,0 +1,133 @@
+﻿@page "/"
+@page "/patient-verification"
+@using System.ComponentModel.DataAnnotations
+@using Client.Models
+@using Client.Services
+@inject IAppointmentClientService AppointmentService
+@inject AppointmentState AppointmentState
+@inject NavigationManager NavigationManager
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
+
+<div class="patient-container">
+    <div class="patient-form-card">
+        <h2>Patient Information</h2>
+        <EditForm Model="@patientModel" OnValidSubmit="@HandleValidSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="healthCardNumber">Health Card Number</label>
+                <InputText id="healthCardNumber" @bind-Value="patientModel.HealthCardNumber" class="form-control" />
+                <ValidationMessage For="@(() => patientModel.HealthCardNumber)" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <InputText id="firstName" @bind-Value="patientModel.FirstName" class="form-control" />
+                    <ValidationMessage For="@(() => patientModel.FirstName)" />
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <InputText id="lastName" @bind-Value="patientModel.LastName" class="form-control" />
+                    <ValidationMessage For="@(() => patientModel.LastName)" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <InputDate id="dob" @bind-Value="patientModel.DateOfBirth" class="form-control" />
+                <ValidationMessage For="@(() => patientModel.DateOfBirth)" />
+            </div>
+
+            <div class="form-group">
+                <label>Captcha Verification</label>
+                <div class="captcha-container">
+                    <div class="captcha-text">@captchaText</div>
+                    <button type="button" class="refresh-button" @onclick="RefreshCaptcha">
+                        <span class="refresh-icon">↻</span>
+                    </button>
+                </div>
+                <InputText @bind-Value="patientModel.CaptchaInput" class="form-control" placeholder="Enter captcha" />
+            </div>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger">@errorMessage</div>
+            }
+
+            <button type="submit" class="submit-button" disabled="@isSubmitting">
+                @if (isSubmitting)
+                {
+                    <span>Processing...</span>
+                }
+                else
+                {
+                    <span>Submit</span>
+                }
+            </button>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private PatientModelVM patientModel = new();
+    private string captchaText = GenerateCaptcha();
+    private string errorMessage = string.Empty;
+    private bool isSubmitting = false;
+
+    private static string GenerateCaptcha()
+    {
+        Random random = new();
+        const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        return new string(Enumerable.Repeat(chars, 6)
+            .Select(s => s[random.Next(s.Length)]).ToArray());
+    }
+
+    private void RefreshCaptcha()
+    {
+        captchaText = GenerateCaptcha();
+        patientModel.CaptchaInput = string.Empty;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        isSubmitting = true;
+        if (patientModel.CaptchaInput != captchaText)
+        {
+            errorMessage = "Invalid captcha. Please try again.";
+            isSubmitting = false;
+            return;
+        }
+
+        // Handle form submission
+        var response = await AppointmentService.GetAppointmentsAsync(hinNumber: patientModel.HealthCardNumber,
+            lastName: patientModel.LastName,
+            firstName: patientModel.FirstName,
+            dob: patientModel.DateOfBirth.Value);
+
+        if (response.IsFailed)
+        {
+            errorMessage = response.Reasons.FirstOrDefault()?.Message ?? "An unknown error occurred.";
+            RefreshCaptcha();
+            isSubmitting = false;
+            return;
+        }
+        else
+        {
+            AppointmentState.PatientAppointmentsVM.Appointments = response.Value.Appointments;
+            AppointmentState.PatientAppointmentsVM.PatientId = response.Value.PatientId;
+            AppointmentState.PatientAppointmentsVM.FirstName = patientModel.FirstName;
+            AppointmentState.PatientAppointmentsVM.LastName = patientModel.LastName;
+            AppointmentState.PatientAppointmentsVM.DateOfBirth = patientModel.DateOfBirth.Value;
+            AppointmentState.PatientAppointmentsVM.HINNumber = Convert.ToInt64(patientModel.HealthCardNumber);
+            // Save data to local storage
+            await localStorage.SetItemAsync("HINNumber", patientModel.HealthCardNumber);
+            await localStorage.SetItemAsync("FirstName", patientModel.FirstName);
+            await localStorage.SetItemAsync("LastName", patientModel.LastName);
+            await localStorage.SetItemAsync("DateOfBirth", patientModel.DateOfBirth.Value.ToString("o"));
+            NavigationManager.NavigateTo("/Appointments");
+        }
+    }
+}

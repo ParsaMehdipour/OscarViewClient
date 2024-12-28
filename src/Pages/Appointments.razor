@@ -1,0 +1,146 @@
+﻿@page "/appointments"
+@inject AppointmentState AppointmentState
+@inject NavigationManager NavigationManager
+@inject IAppointmentClientService AppointmentClientService
+@using Client.Models
+@using Client.Models.Dtos
+@using Client.Models.Request
+@using Client.Services
+
+
+<div class="appointments-container">
+    <div class="appointments-card">
+        <h2>Upcoming Appointments</h2>
+
+        @foreach (var appointment in AppointmentState.PatientAppointmentsVM.Appointments)
+        {
+            <div class="appointment-item">
+                <div class="appointment-header">
+                    <div class="date-time">
+                        <div class="icon">📅</div>
+                        <div>
+                            <div class="date">@appointment.AppointmentDate</div>
+                            <div class="time">Time: @appointment.AppointmentStartTime</div>
+                        </div>
+                    </div>
+                    @* <div class="status @GetStatusClass(appointment.Status)">
+                        @GetStatusText(appointment.Status)
+                    </div> *@
+                </div>
+
+                <div class="appointment-details">
+                    <div class="detail-item">
+                        <div class="icon">👨‍⚕️</div>
+                        <div>
+                            <div class="doctor-name">@appointment.DoctorName</div>
+                        </div>
+                    </div>
+
+                    @if (appointment.Children.Count > 0)
+                    {
+                        foreach (var childAppointment in appointment.Children)
+                        {
+                            <div class="detail-item">
+                                <div class="icon">👨‍⚕️</div>
+                                <div>
+                                    <div class="doctor-name">@childAppointment.DoctorName</div>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                    <div class="detail-item">
+                        <div class="icon">📍</div>
+                        <div class="location">Location: @appointment.AppointmentLocation</div>
+                    </div>
+
+                 @*    <div class="appointment-actions">
+                        <button class="btn btn-primary" @onclick="() => ChangeStatus(appointment, 1)" disabled="@IsStatusChangeDisabled(appointment.Status)">
+                            Confirm Appointment
+                        </button>
+                        <button class="btn btn-danger" @onclick="() => ChangeStatus(appointment, 2)" disabled="@IsStatusChangeDisabled(appointment.Status)">
+                            Cancel Appointment
+                        </button>
+                    </div> *@
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        if (AppointmentState.PatientAppointmentsVM == null || AppointmentState.PatientAppointmentsVM.Appointments.Count == 0)
+        {
+            try
+            {
+                await AppointmentState.RefreshAppointments();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error during initialization: {ex.Message}");
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        // UnSubscribe to prevent memory leaks
+        AppointmentState.OnChange -= StateHasChanged;
+    }
+
+    private async Task ChangeStatus(AppointmentDto appointment, int newStatus)
+    {
+        try
+        {
+            var request = new ChangeAppointmentStatusDto
+                {
+                    PatientId = AppointmentState.PatientAppointmentsVM.PatientId,
+                    HINNumber = AppointmentState.PatientAppointmentsVM.HINNumber,
+                    AppointmentDateTime = appointment.AppointmentDateTime,
+                    Status = newStatus
+                };
+
+            var response = await AppointmentClientService.ChangeAppointmentStatusAsync(request);
+
+            if (response.IsSuccess)
+            {
+                // Update the local state
+                appointment.Status = newStatus;
+                AppointmentState.OnChange += StateHasChanged;
+                // Optionally refresh the full appointment list
+                await AppointmentState.RefreshAppointments();
+            }
+            else
+            {
+                // Handle error - you might want to show an error message
+                Console.WriteLine($"Failed to change appointment status: {response.Errors.FirstOrDefault().Message}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error changing appointment status: {ex.Message}");
+        }
+    }
+
+    private string GetStatusClass(int status) => status switch
+    {
+        0 => "pending",
+        1 => "confirmed",
+        2 => "cancelled",
+        _ => "pending"
+    };
+
+    private string GetStatusText(int status) => status switch
+    {
+        0 => "Pending",
+        1 => "Confirmed",
+        2 => "Cancelled",
+        _ => "Pending"
+    };
+
+    private bool IsStatusChangeDisabled(int status) => status is 1 or 2;
+}

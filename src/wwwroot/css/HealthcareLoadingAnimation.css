@@ -1,0 +1,83 @@
+﻿/* HealthcareLoadingAnimation.css */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #EBF8FF;
+    font-family: Arial, sans-serif;
+}
+
+.heart-container {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    animation: pulse 1.5s ease infinite;
+}
+
+.heart {
+    background-color: #3B82F6;
+    display: inline-block;
+    height: 40px;
+    margin: 0 10px;
+    position: relative;
+    top: 30px;
+    transform: rotate(-45deg);
+    width: 40px;
+}
+
+    .heart:before,
+    .heart:after {
+        content: "";
+        background-color: #3B82F6;
+        border-radius: 50%;
+        height: 40px;
+        position: absolute;
+        width: 40px;
+    }
+
+    .heart:before {
+        top: -20px;
+        left: 0;
+    }
+
+    .heart:after {
+        left: 20px;
+        top: 0;
+    }
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #2563EB;
+    text-align: center;
+}
+
+.loading-subtext {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: #4B5563;
+    text-align: center;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(0.95);
+    }
+}

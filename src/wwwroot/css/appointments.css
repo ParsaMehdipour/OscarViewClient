@@ -1,0 +1,266 @@
+﻿/* wwwroot/css/appointments.css */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #f5f7fa;
+}
+
+#app {
+    min-height: 100vh;
+    background-color: #f5f7fa;
+}
+
+.appointments-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 4rem;
+}
+
+.appointments-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+    .appointments-card h2 {
+        color: #2c3e50;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+        font-weight: 600;
+        text-align: center;
+    }
+
+.appointment-item {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e2e8f0;
+}
+
+    .appointment-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+.appointment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.date-time {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.date {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 1.1rem;
+}
+
+.time {
+    color: #4a5568;
+    font-size: 0.95rem;
+}
+
+.status {
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    min-width: 100px;
+}
+
+    .status.confirmed {
+        background: #c6f6d5;
+        color: #22543d;
+    }
+
+    .status.pending {
+        background: #fefcbf;
+        color: #744210;
+    }
+
+    .status.cancelled {
+        background: #fed7d7;
+        color: #822727;
+    }
+
+.appointment-details {
+    display: grid;
+    gap: 1rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.icon {
+    font-size: 1.25rem;
+    color: #4a5568;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-name {
+    font-weight: 500;
+    color: #2d3748;
+    font-size: 1.05rem;
+}
+
+.department {
+    color: #718096;
+    font-size: 0.875rem;
+}
+
+.location {
+    color: #4a5568;
+}
+
+.appointment-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+/*.btn {*/
+/*    padding: 0.5rem 1rem;*/
+/*    border-radius: 0.25rem;*/
+/*    border: none;*/
+/*    cursor: pointer;*/
+/*}*/
+
+/*    .btn:disabled {*/
+/*        opacity: 0.5;*/
+/*        cursor: not-allowed;*/
+/*    }*/
+
+/*.btn-primary {*/
+/*    background-color: #007bff;*/
+/*    color: white;*/
+/*}*/
+
+/*.btn-danger {*/
+/*    background-color: #dc3545;*/
+/*    color: white;*/
+/*}*/
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;     /* gap-2 */
+    padding: 0.5rem 1rem;  /* px-4 py-2 */
+    border-radius: 0.5rem; /* rounded-lg */
+    font-weight: 500;      /* font-medium */
+    transition-property: background-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Confirm button */
+.btn-confirm {
+    background-color: rgb(37, 99, 235);  /* bg-blue-600 */
+    color: white;
+}
+
+.btn-confirm:hover {
+    background-color: rgb(29, 78, 216);  /* hover:bg-blue-700 */
+}
+
+/* Cancel button */
+.btn-cancel {
+    background-color: rgb(220, 38, 38);  /* bg-red-600 */
+    color: white;
+}
+
+.btn-cancel:hover {
+    background-color: rgb(185, 28, 28);  /* hover:bg-red-700 */
+}
+
+/* Disabled state for both buttons */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-confirm:disabled:hover {
+    background-color: rgb(37, 99, 235);  /* disabled:hover:bg-blue-600 */
+}
+
+.btn-cancel:disabled:hover {
+    background-color: rgb(220, 38, 38);  /* disabled:hover:bg-red-600 */
+}
+
+
+@media (max-width: 768px) {
+    .appointments-container {
+        padding: 1rem;
+        padding-top: 2rem;
+    }
+
+    .appointments-card {
+        padding: 1.5rem;
+    }
+
+    .appointment-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .status {
+        align-self: flex-start;
+    }
+
+    .date-time {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .appointments-container {
+        padding: 0.5rem;
+        padding-top: 1rem;
+    }
+
+    .appointments-card {
+        padding: 1rem;
+    }
+
+    .appointment-item {
+        padding: 1rem;
+    }
+
+    .date {
+        font-size: 1rem;
+    }
+
+    .doctor-name {
+        font-size: 1rem;
+    }
+}
