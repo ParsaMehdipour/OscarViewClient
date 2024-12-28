@@ -18,11 +18,14 @@ jobs:
         with:
           dotnet-version: '9.x'
 
-      - name: Build and publish Blazor WebAssembly
-        run:
-            dotnet restore
-            dotnet build --configuration Release
-            dotnet publish -c Release -o ${{github.workspace}}/myapp
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build the project
+        run: dotnet build --configuration Release
+
+      - name: Publish Blazor WebAssembly
+        run: dotnet publish -c Release -o ${{github.workspace}}/myapp
 
       - name: List published files
         run: ls -R ${{github.workspace}}/myapp
