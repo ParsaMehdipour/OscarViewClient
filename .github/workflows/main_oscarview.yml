@@ -20,7 +20,7 @@ jobs:
 
       - name: Build and publish Blazor WebAssembly
         run:
-            dotnet-restore
+            dotnet restore
             dotnet build --configuration Release
             dotnet publish -c Release -o ${{github.workspace}}/myapp
 
