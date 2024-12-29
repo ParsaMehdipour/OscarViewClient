@@ -8,7 +8,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{44E2F422-70D1-4AEB-AC61-9425636C450E}"
 	ProjectSection(SolutionItems) = preProject
 		.github\workflows\azure-static-web-apps-purple-field-02e8ead0f.yml = .github\workflows\azure-static-web-apps-purple-field-02e8ead0f.yml
-		staticwebapp.config.json = staticwebapp.config.json
 	EndProjectSection
 EndProject
 Global
