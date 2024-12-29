@@ -3,6 +3,10 @@
     {
       "route": "/appointments",
       "rewrite": "/index.html"
+    },
+    {
+      "route": "/{*path}",
+      "rewrite": "/index.html"
     }
   ]
 }
