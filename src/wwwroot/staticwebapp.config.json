@@ -1,12 +1,9 @@
 ﻿{
   "routes": [
     {
-      "route": "/appointments",
-      "rewrite": "/index.html"
-    },
-    {
-      "route": "/{*path}",
-      "rewrite": "/index.html"
+      "route": "/*",
+      "serve": "/index.html",
+      "statusCode": 200
     }
   ]
 }
