@@ -1,10 +1,5 @@
 {
-  "routes": [
-    {
-      "route": "patient-verification",
-      "methods": [
-        "get"
-      ]
-    }
-  ]
+  "navigationFallback": {
+    "rewrite": "/index.html"
+  }
 }
