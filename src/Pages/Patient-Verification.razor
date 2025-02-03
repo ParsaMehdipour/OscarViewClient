@@ -17,9 +17,14 @@
 
             <div class="form-group">
                 <label for="healthCardNumber">Health Card Number</label>
-                <InputText id="healthCardNumber" @bind-Value="patientModel.HealthCardNumber" class="form-control" />
+                <InputText id="healthCardNumber"
+                           @bind-Value="patientModel.HealthCardNumber"
+                           class="form-control"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
                 <ValidationMessage For="@(() => patientModel.HealthCardNumber)" />
             </div>
+
+
 
             <div class="form-row">
                 <div class="form-group">
