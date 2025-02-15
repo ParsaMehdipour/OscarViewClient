@@ -118,8 +118,8 @@
         {
             AppointmentState.PatientAppointmentsVM.Appointments = response.Value.Appointments;
             AppointmentState.PatientAppointmentsVM.PatientId = response.Value.PatientId;
-            AppointmentState.PatientAppointmentsVM.FirstName = patientModel.FirstName;
-            AppointmentState.PatientAppointmentsVM.LastName = patientModel.LastName;
+            AppointmentState.PatientAppointmentsVM.FirstName = response.Value.Firstname;
+            AppointmentState.PatientAppointmentsVM.LastName = response.Value.Lastname;
             AppointmentState.PatientAppointmentsVM.DateOfBirth = patientModel.DateOfBirth.Value;
             AppointmentState.PatientAppointmentsVM.HINNumber = Convert.ToInt64(patientModel.HealthCardNumber);
             // Save data to local storage
