@@ -40,6 +40,14 @@ html, body {
         text-align: center;
     }
 
+    .appointments-card h3 {
+        color: #2c3e50;
+        margin-bottom: 2rem;
+        font-size: 1.4rem;
+        font-weight: 400;
+        text-align: center;
+    }
+
 .appointment-item {
     background: #f8fafc;
     border-radius: 8px;
