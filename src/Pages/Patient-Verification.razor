@@ -42,14 +42,9 @@
 
             <div class="form-group">
                 <label for="dob">Date of Birth</label>
-                <InputDate id="dob"
-                           @bind-Value="patientModel.DateOfBirth"
-                           class="form-control"
-                           min="1900-01-01"
-                           max="2099-31-12" />
+                <InputDate id="dob" @bind-Value="patientModel.DateOfBirth" class="form-control" />
                 <ValidationMessage For="@(() => patientModel.DateOfBirth)" />
             </div>
-            
 
             <div class="form-group">
                 <label>Captcha Verification</label>
