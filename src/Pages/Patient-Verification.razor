@@ -42,7 +42,11 @@
 
             <div class="form-group">
                 <label for="dob">Date of Birth</label>
-                <InputDate id="dob" @bind-Value="patientModel.DateOfBirth" class="form-control" />
+                <InputDate id="dob"
+                           @bind-Value="patientModel.DateOfBirth"
+                           class="form-control"
+                           min="1900-01-01"
+                           max="2099-12-31" />
                 <ValidationMessage For="@(() => patientModel.DateOfBirth)" />
             </div>
 
@@ -75,6 +79,7 @@
         </EditForm>
     </div>
 </div>
+
 
 @code {
     private PatientModelVM patientModel = new();
