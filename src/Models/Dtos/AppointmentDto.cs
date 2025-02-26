@@ -39,6 +39,9 @@ public class AppointmentDto
     [JsonPropertyName("status")]
     public int Status { get; set; }
 
+    [JsonPropertyName("appointmentType")]
+    public string AppointmentType { get; set; }
+
     [JsonPropertyName("children")]
     public List<ChildAppointmentDto> Children { get; set; }
 }
