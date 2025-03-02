@@ -10,11 +10,11 @@
 
 <div class="appointments-container">
     <div class="appointments-card">
-        <h2>Upcoming Clinic Appointments For</h2>
-        <h3>@AppointmentState.PatientAppointmentsVM.FirstName @AppointmentState.PatientAppointmentsVM.LastName</h3>
-
         @if (@AppointmentState.PatientAppointmentsVM.Appointments.Count > 0)
         {
+            <h2>Upcoming Clinic Appointments For</h2>
+            <h3>@AppointmentState.PatientAppointmentsVM.FirstName @AppointmentState.PatientAppointmentsVM.LastName</h3>
+
             @foreach (var appointment in AppointmentState.PatientAppointmentsVM.Appointments)
             {
                 <div class="appointment-item">
@@ -110,6 +110,7 @@
         }
         else
         {
+            <h2>Upcoming Clinic Appointments</h2>
             <div class="no-appointments-card">
                 <div class="icon">📄</div>
                 <p>No upcoming appointments found</p>
