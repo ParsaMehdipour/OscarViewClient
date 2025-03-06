@@ -10,91 +10,93 @@
 
 <div class="appointments-container">
     <div class="appointments-card">
-        <h2>Upcoming Appointments For</h2>
-        <h3>@AppointmentState.PatientAppointmentsVM.FirstName @AppointmentState.PatientAppointmentsVM.LastName</h3>
-
-        @foreach (var appointment in AppointmentState.PatientAppointmentsVM.Appointments)
+        @if (@AppointmentState.PatientAppointmentsVM.Appointments.Count > 0)
         {
-            <div class="appointment-item">
-                <div class="appointment-header">
-                    <div class="date-time">
-                        <div class="icon">📅</div>
-                        <div>
-                            <div class="date">@appointment.AppointmentDate</div>
-                            <div class="time">Time: @appointment.AppointmentStartTime</div>
+            <h2>Upcoming Clinic Appointments For</h2>
+            <h3>@AppointmentState.PatientAppointmentsVM.FirstName @AppointmentState.PatientAppointmentsVM.LastName</h3>
+
+            @foreach (var appointment in AppointmentState.PatientAppointmentsVM.Appointments)
+            {
+                <div class="appointment-item">
+                    <div class="appointment-header">
+                        <div class="date-time">
+                            <div class="icon">📅</div>
+                            <div>
+                                <div class="date">@appointment.AppointmentDate</div>
+                                <div class="time">Time: @appointment.AppointmentStartTime</div>
+                            </div>
                         </div>
-                    </div>
-                    @* <div class="status @GetStatusClass(appointment.Status)">
+                        @* <div class="status @GetStatusClass(appointment.Status)">
                         @GetStatusText(appointment.Status)
                     </div> *@
-                </div>
-
-                <div class="appointment-details">
-                    <div class="detail-item">
-                        <div class="icon">📍</div>
-                        <div class="location">@appointment.AppointmentLocation</div>
                     </div>
 
-                    @if (appointment.DoctorName == "Diagnostic Testing")
-                    {
+                    <div class="appointment-details">
                         <div class="detail-item">
-                            <div class="icon">🔬</div>
-                            <div>
-                                <div class="doctor-name">@appointment.DoctorName</div>
-                            </div>
+                            <div class="icon">📍</div>
+                            <div class="location">@appointment.AppointmentLocation</div>
                         </div>
-                    }
-                    else
-                    {
 
-                        <div class="detail-item">
-                            <div class="icon">👨‍⚕️</div>
-                            <div>
-                                @if (!string.IsNullOrWhiteSpace(appointment.AppointmentType))
-                                {
-                                    <div class="doctor-name">@appointment.DoctorName | @appointment.AppointmentType</div>
-                                }
-                                else // In case if the appointment type field is null
-                                {
-                                    <div class="doctor-name">@appointment.DoctorName</div>
-                                }
-                            </div>
-                        </div>
-                    }
-
-                    @if (appointment.Children.Count > 0)
-                    {
-                        foreach (var childAppointment in appointment.Children)
+                        @if (appointment.DoctorName == "Diagnostic Testing")
                         {
-                            if (childAppointment.DoctorName == "Diagnostic Testing")
-                            {
-                                <div class="detail-item">
-                                    <div class="icon">🔬</div>
-                                    <div>
-                                        <div class="doctor-name">@childAppointment.DoctorName</div>
-                                    </div>
+                            <div class="detail-item">
+                                <div class="icon">👁️</div>
+                                <div>
+                                    <div class="doctor-name">@appointment.DoctorName</div>
                                 </div>
-                            }
-                            else
+                            </div>
+                        }
+                        else
+                        {
+
+                            <div class="detail-item">
+                                <div class="icon">👨‍⚕️</div>
+                                <div>
+                                    @if (!string.IsNullOrWhiteSpace(appointment.AppointmentType))
+                                    {
+                                        <div class="doctor-name">@appointment.DoctorName | @appointment.AppointmentType</div>
+                                    }
+                                    else // In case if the appointment type field is null
+                                    {
+                                        <div class="doctor-name">@appointment.DoctorName</div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        @if (appointment.Children.Count > 0)
+                        {
+                            foreach (var childAppointment in appointment.Children)
                             {
-                                <div class="detail-item">
-                                    <div class="icon">👨‍⚕️</div>
-                                    <div>
-                                        @if (!string.IsNullOrWhiteSpace(childAppointment.AppointmentType))
-                                        {
-                                            <div class="doctor-name">@childAppointment.DoctorName | @childAppointment.AppointmentType</div>
-                                        }
-                                        else // In case if the appointment type field is null
-                                        {
+                                if (childAppointment.DoctorName == "Diagnostic Testing")
+                                {
+                                    <div class="detail-item">
+                                        <div class="icon">👁️</div>
+                                        <div>
                                             <div class="doctor-name">@childAppointment.DoctorName</div>
-                                        }
+                                        </div>
                                     </div>
-                                </div>
+                                }
+                                else
+                                {
+                                    <div class="detail-item">
+                                        <div class="icon">👨‍⚕️</div>
+                                        <div>
+                                            @if (!string.IsNullOrWhiteSpace(childAppointment.AppointmentType))
+                                            {
+                                                <div class="doctor-name">@childAppointment.DoctorName | @childAppointment.AppointmentType</div>
+                                            }
+                                            else // In case if the appointment type field is null
+                                            {
+                                                <div class="doctor-name">@childAppointment.DoctorName</div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
                             }
                         }
-                    }
 
-                    @*    <div class="appointment-actions">
+                        @*    <div class="appointment-actions">
                         <button class="btn btn-primary" @onclick="() => ChangeStatus(appointment, 1)" disabled="@IsStatusChangeDisabled(appointment.Status)">
                             Confirm Appointment
                         </button>
@@ -102,7 +104,16 @@
                             Cancel Appointment
                         </button>
                     </div> *@
+                    </div>
                 </div>
+            }
+        }
+        else
+        {
+            <h2>Upcoming Clinic Appointments</h2>
+            <div class="no-appointments-card">
+                <div class="icon">📄</div>
+                <p>No upcoming appointments found</p>
             </div>
         }
     </div>
